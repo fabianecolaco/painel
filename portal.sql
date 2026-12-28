@@ -107,6 +107,9 @@ begin
       'pix_chave', d#>'{ajustes,pix_chave}', 'pix_nome', d#>'{ajustes,pix_nome}', 'pix_cidade', d#>'{ajustes,pix_cidade}',
       'telefone', d#>'{ajustes,telefone}', 'obrigado', d#>'{ajustes,obrigado}', 'passo', d#>'{ajustes,passo}',
       'disponibilidade', d#>'{ajustes,disponibilidade}', 'semanas', d#>'{ajustes,semanas}',
+      -- férias da Fabi: só o período e o nome (as aulas desses dias aparecem como canceladas)
+      'ferias', coalesce((select jsonb_agg(jsonb_build_object('ini', f->'ini', 'fim', f->'fim', 'titulo', f->'titulo'))
+                            from jsonb_array_elements(case when jsonb_typeof(d#>'{ajustes,ferias}') = 'array' then d#>'{ajustes,ferias}' else '[]'::jsonb end) f), '[]'),
       'antecedencia_h', case when jsonb_typeof(d#>'{ajustes,antecedencia_h}') = 'number' then greatest(0, least(168, (d#>>'{ajustes,antecedencia_h}')::numeric))::int else 3 end),
     'gramatica', coalesce((select jsonb_agg(g - 'liberado') from jsonb_array_elements(coalesce(d->'gramatica', '[]')) g
                             where coalesce(g->'liberado', '[]') ? aid), '[]'),
@@ -188,6 +191,12 @@ begin
     st := dt + hr;
     if st < agora + make_interval(hours => ante) or st > agora + interval '15 days' then return '{"erro":"horario"}'; end if;
 
+    -- nas férias da Fabi não tem reposição
+    if exists (select 1 from jsonb_array_elements(case when jsonb_typeof(d#>'{ajustes,ferias}') = 'array' then d#>'{ajustes,ferias}' else '[]'::jsonb end) f
+                where coalesce(f->>'ini', '') ~ '^\d{4}-\d{2}-\d{2}$' and coalesce(f->>'fim', '') ~ '^\d{4}-\d{2}-\d{2}$'
+                  and f->>'ini' <= dt::text and f->>'fim' >= dt::text) then
+      return '{"erro":"horario"}';
+    end if;
     -- dentro da disponibilidade (a da semana, se ela editou só aquela semana; senão a padrão)
     dow := extract(dow from dt)::int;
     wk := to_char(dt - (extract(isodow from dt)::int - 1), 'YYYY-MM-DD');

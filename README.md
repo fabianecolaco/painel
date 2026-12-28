@@ -208,3 +208,17 @@ Como funciona:
 - **Editar e excluir:** toque no 🔒 na agenda. Bloqueio semanal pode ser liberado **só em um dia** ou excluído inteiro. A lista "Seus bloqueios" fica no botão 🔒 Bloquear horário.
 - **Aviso:** marcar, remarcar ou arrastar uma aula para cima de um bloqueio mostra "Esse horário está bloqueado" com **Marcar mesmo assim** ou **Voltar**. O horário bloqueado sai dos horários livres.
 - **Aluno:** não vê o bloqueio (nem título, nem observação). O horário só deixa de aparecer como opção quando ele marca reposição, e o servidor também recusa.
+
+
+---
+
+## Atualização · férias / recesso (dez/2026)
+
+1. **Supabase → SQL Editor:** rode de novo o `supabase/portal.sql` inteiro (agora ele não deixa marcar reposição nas férias).
+2. **GitHub:** suba o `index.html` e o `aluno/index.html` novos.
+
+Como usar: **Agenda → 🌴 Férias**. Escolha o primeiro e o último dia sem aula. As aulas fixas de todos os alunos nesse período ficam canceladas (sem cobrança e sem virar reposição), ninguém marca reposição nesses dias e, se a caixinha estiver marcada, aparece um aviso na página dos alunos até o último dia. Mensalidades ainda não pagas desses meses são recalculadas.
+
+## Atualização · relatório mensal do aluno (dez/2026)
+
+No perfil do aluno, botão **📄 Relatório**: escolha o mês e veja aulas dadas, faltas, frequência, assuntos do diário, atividades com resultado, evolução, conquistas e o comentário da Fabi (fica salvo por aluno e por mês). **⬇ Baixar PDF** gera o PDF em A4; **💬 Enviar no WhatsApp** manda um resumo em texto.
