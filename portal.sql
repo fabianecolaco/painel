@@ -117,6 +117,8 @@ begin
                         where coalesce(v->'liberado', '[]') ? aid), '[]'),
     'vocab_res', coalesce((select jsonb_agg(jsonb_build_object('set', r->'set', 'modo', r->'modo', 'acertos', r->'acertos', 'total', r->'total'))
                             from jsonb_array_elements(coalesce(d->'vocab_res', '[]')) r where r->>'aluno' = aid), '[]'),
+    -- comentários mensais da Fabi para este aluno (relatório do mês)
+    'relatorios', case when jsonb_typeof(d#>array['relatorios', aid]) = 'object' then d#>array['relatorios', aid] else '{}'::jsonb end,
     'avisos', coalesce((select jsonb_agg(jsonb_build_object('id', v->'id', 'texto', v->'texto', 'criado', v->'criado'))
                           from jsonb_array_elements(coalesce(d->'avisos', '[]')) v
                          where (v->>'alvo' = 'todos' or v->>'alvo' = aid)

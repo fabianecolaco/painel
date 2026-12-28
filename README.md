@@ -222,3 +222,19 @@ Como usar: **Agenda → 🌴 Férias**. Escolha o primeiro e o último dia sem a
 ## Atualização · relatório mensal do aluno (dez/2026)
 
 No perfil do aluno, botão **📄 Relatório**: escolha o mês e veja aulas dadas, faltas, frequência, assuntos do diário, atividades com resultado, evolução, conquistas e o comentário da Fabi (fica salvo por aluno e por mês). **⬇ Baixar PDF** gera o PDF em A4; **💬 Enviar no WhatsApp** manda um resumo em texto.
+
+## Atualização · pedidos da Fabi (dez/2026)
+
+- **Relatório para o aluno:** na página do aluno, botão "📄 Meu relatório do mês" (mesmo relatório da Fabi, com o comentário dela; dá para baixar em PDF).
+- **Cores:** férias aparecem em verde-água (🌴), separadas de falta (vermelho) e cancelada (cinza) — na agenda, nos calendários e no relatório.
+- **Detalhes do cancelamento:** ao cancelar uma aula, a Fabi anota quem pediu, quando avisou, motivo e anotações (dá para editar depois).
+- **Música do mês (por aluno):** no perfil do aluno, "🎵 Música do mês" com nome, artista, link do YouTube e trecho para decorar (pode copiar para outros alunos). O aluno vê o trecho e o link na página dele.
+- **Históricos na página do aluno:** "🎶 Músicas que já vimos" e "📚 O que já estudamos" (tópicos de gramática liberados + assuntos do diário).
+- Rode de novo o `supabase/portal.sql` (agora ele também envia o comentário do relatório para o aluno).
+
+## Atualização · contrato e férias do aluno (dez/2026)
+
+- **Cadastro do aluno → Contrato e férias:** início, vencimento (preenche 12 meses sozinho) e semanas de férias (atalhos 4 = adulto, 8 = menor de 18).
+- **Agenda → toque numa aula → 🌴 Férias do aluno:** escolha o primeiro e o último dia. Essas aulas aparecem como Férias (verde-água) no calendário, na página do aluno e no relatório; não contam como aula nem falta; quem paga por aula não é cobrado; a mensalidade de quem paga por mês não muda.
+- **Perfil → 📄 Contrato e férias:** semanas no contrato, usadas e saldo (conta só dentro da vigência do contrato; uma semana conta quando tem aula marcada como férias do aluno nela) e a lista dos períodos.
+- **Diário → Gramática estudada:** a Fabi preenche e entra no histórico "📚 O que já estudamos" do aluno e no relatório.
